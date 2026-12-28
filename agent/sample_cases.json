@@ -1,0 +1,21 @@
+[
+ {"id": "TC1", "rule": "R1", "title": "Inactive member",
+  "payload": {"member_active": false, "amount": 200},
+  "code": 200, "status": "DENIED"},
+ {"id": "TC2", "rule": "R2", "title": "Negative amount",
+  "payload": {"member_active": true, "amount": -5},
+  "code": 400, "status": null},
+ {"id": "TC3", "rule": "R2", "title": "Amount is text",
+  "payload": {"member_active": true, "amount": "100"},
+  "code": 400, "status": null},
+ {"id": "TC4", "rule": "R3", "title": "1001, no prior auth",
+  "payload": {"member_active": true, "amount": 1001},
+  "code": 200, "status": "PENDED"},
+ {"id": "TC5", "rule": "R4", "title": "Boundary 1000",
+  "payload": {"member_active": true, "amount": 1000},
+  "code": 200, "status": "APPROVED"},
+ {"id": "TC6", "rule": "R4", "title": "High, with auth",
+  "payload": {"member_active": true, "amount": 5000,
+              "prior_auth": true},
+  "code": 200, "status": "APPROVED"}
+]
