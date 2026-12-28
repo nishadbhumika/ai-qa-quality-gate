@@ -18,6 +18,7 @@ jobs:
       - name: Run QA agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.1-flash-lite
         run: python agent/qa_agent.py
       - name: Upload report
         if: always()
