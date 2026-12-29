@@ -10,6 +10,8 @@ def adjudicate(claim):
         return 400, {"error": "invalid amount"}
     if claim.get("member_active") is not True:
         return 200, {"status": "DENIED"}
+    if amount > 100000:
+        return 200, {"status": "DENIED"}
     limit = 999 if os.getenv("BUG") == "1" else 1000
     if amount > limit and claim.get("prior_auth") is not True:
         return 200, {"status": "PENDED"}

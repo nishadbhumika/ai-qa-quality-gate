@@ -9,5 +9,6 @@ amount (number), prior_auth (bool)
   status is PENDED.
 - R4: Otherwise status is APPROVED.
   Exactly 1000 needs no prior auth.
+- R5: If amount > 100000, status is DENIED.
 
-Rules apply in this order: R2, R1, R3, R4.
+Rules apply in this order: R2, R1, R5, R3, R4.

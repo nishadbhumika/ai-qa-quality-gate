@@ -14,8 +14,16 @@
  {"id": "TC5", "rule": "R4", "title": "Boundary 1000",
   "payload": {"member_active": true, "amount": 1000},
   "code": 200, "status": "APPROVED"},
- {"id": "TC6", "rule": "R4", "title": "High, with auth",
+  {"id": "TC6", "rule": "R4", "title": "High, with auth",
   "payload": {"member_active": true, "amount": 5000,
+              "prior_auth": true},
+  "code": 200, "status": "APPROVED"},
+ {"id": "TC7", "rule": "R5", "title": "Above 100000",
+  "payload": {"member_active": true, "amount": 100001,
+              "prior_auth": true},
+  "code": 200, "status": "DENIED"},
+ {"id": "TC8", "rule": "R5", "title": "Exactly 100000",
+  "payload": {"member_active": true, "amount": 100000,
               "prior_auth": true},
   "code": 200, "status": "APPROVED"}
 ]
