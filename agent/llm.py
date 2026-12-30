@@ -21,5 +21,11 @@ def ask_json(prompt):
                  "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     with urllib.request.urlopen(req, timeout=60) as res:
         out = json.load(res)
-    text = out["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    found = out.get("candidates") or [{}]
+    parts = found[0].get("content", {}).get("parts")
+    if not parts:
+        reason = (out.get("promptFeedback", {}).get("blockReason")
+                  or found[0].get("finishReason")
+                  or "unknown")
+        raise SystemExit(f"Quality Gate: FAIL, no AI answer ({reason})")
+    return json.loads(parts[0]["text"])
